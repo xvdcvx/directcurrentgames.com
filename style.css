@@ -37,6 +37,7 @@ h2{font-size:13px;letter-spacing:.22em;color:var(--volt);font-weight:800;margin-
 .shots img{border-radius:8px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:44px}
 .about p{color:#c8cede;margin-bottom:14px}
+.about .modchip{display:block;width:100%;max-width:420px;margin-top:18px;border-radius:12px;border:1px solid var(--line)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
 .panel h4{font-size:15px;margin-bottom:8px}
 .panel p{color:var(--mist);margin-bottom:10px}
