@@ -14,7 +14,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#">DIRECT <span>CURRENT</span> GAMES</a>
-  <nav><a href="#games">GAMES</a><a href="#studio">STUDIO</a><a href="#contact">CONTACT</a></nav>
+  <nav><div class="dd"><button type="button" aria-haspopup="true">GAMES</button><div class="menu"><div class="grp">SHIPPING READY</div><a href="#poolriot">Pool Riot</a><a href="#droprun">Drop Run</a><a href="budrun.html">BudRun <small>17+</small></a><div class="grp">IN PRODUCTION</div><a href="#anchored">Anchored <small class="wip">WIP</small></a></div></div><a href="#studio">STUDIO</a><a href="#contact">CONTACT</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -25,8 +25,9 @@
 
 <section id="games"><div class="wrap">
   <h2>GAMES</h2>
+  <h2 class="sub">SHIPPING READY</h2>
 
-  <div class="game">
+  <div class="game" id="poolriot">
     <div class="art"><img src="poolriot_feature.jpg" alt="Pool Riot: cue-shaped race cars smashing the cue ball on a pool table"></div>
     <div>
       <img class="logo" src="poolriot_logo.png" alt="Pool Riot">
@@ -44,7 +45,7 @@
     <img src="poolriot_1.jpg" alt="Pool Riot chase camera"><img src="poolriot_2.jpg" alt="Pool Riot classic 8-ball"><img src="poolriot_3.jpg" alt="Pool Riot party bowling"><img src="poolriot_4.jpg" alt="Pool Riot car select">
   </div>
 
-  <div class="game flip dr">
+  <div class="game flip dr" id="droprun">
     <div class="art"><img src="droprun_shop.jpg" alt="Drop Run: a neon sneaker boutique"></div>
     <div>
       <img class="logo" src="droprun_logo.png" alt="Drop Run: parkour higher, cop the drop">
@@ -57,6 +58,32 @@
         <li>A comic-book story for every level and an original drum &amp; bass soundtrack</li>
       </ul>
     </div>
+  </div>
+  <div class="game" id="budrun" style="margin-top:72px">
+    <div class="art"><img src="budrun_city.jpg" alt="BudRun: run the city"></div>
+    <div>
+      <img class="logo" src="budrun_logo.png" alt="BudRun">
+      <span class="tag gold">AGES 17+</span><span class="tag lime">FREE DEMO ON ITCH</span><span class="tag">PC &middot; COMING TO STEAM</span>
+      <p>The original: a stylized parkour speedrunner with cannabis humor. Make the run to the shop and back across 83 hand-built levels, then race your own ghost to do it faster. Drop Run is its all-ages edition.</p>
+      <a class="btn" href="budrun.html">See BudRun &amp; how a level is made &rarr;</a>
+    </div>
+  </div>
+
+  <h2 class="sub" style="margin-top:96px">IN PRODUCTION</h2>
+  <div class="game flip" id="anchored">
+    <div class="art"><img src="anchored_art.jpg" alt="Anchored: a crate anchored in place while time rewinds around it"></div>
+    <div>
+      <img class="logo" src="anchored_logo.png" alt="Anchored">
+      <span class="tag hot">PC</span><span class="tag">IN DEVELOPMENT</span>
+      <p>A first-person time puzzle game. Rewind the room, but anchor one thing so it stays where you put it. Plant a crate on a ledge, use it as a step, then rewind everything except that crate.</p>
+      <ul>
+        <li>Suspend, rewind and anchor, chained into longer and stranger rooms</li>
+        <li>Over 40 puzzle levels built so far, with no repeated rooms</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shots" style="grid-template-columns:repeat(2,1fr);margin-top:22px">
+    <img src="anchored_1.jpg" alt="Anchored: level 4, Assembly"><img src="anchored_2.jpg" alt="Anchored: level 23, The Works">
   </div>
 </div></section>
 
