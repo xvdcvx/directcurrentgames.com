@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic Help Desk | Direct Current Games</title>
+<meta name="description" content="Cosmic Help Desk: a cartoon series made with code. Marv works the cosmic help desk, taking complaints from planets, moons and stars.">
+<meta property="og:title" content="Cosmic Help Desk">
+<meta property="og:description" content="Cosmic Help Desk: a cartoon series made with code. Marv works the cosmic help desk, taking complaints from planets, moons and stars.">
+<meta property="og:image" content="https://directcurrentgames.com/chd_ep1.jpg">
+<meta property="og:url" content="https://directcurrentgames.com/cosmichelpdesk.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://directcurrentgames.com/chd_ep1.jpg">
+<link rel="icon" href="poolriot_icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.ep{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:center;margin-bottom:64px}
+.ep:last-child{margin-bottom:0}
+.vid{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.vid video{display:block;width:100%;aspect-ratio:16/9}
+.ep .num{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+.ep h3{font-size:30px;margin:4px 0 10px}
+.ep p{color:#c8cede;margin-bottom:12px}
+.ep .len{color:var(--mist);font-size:14px}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.cast .panel p{margin:0}
+@media (max-width:860px){.ep,.cast{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">DIRECT <span>CURRENT</span> GAMES</a>
+  <nav><div class="dd"><button type="button" aria-haspopup="true">GAMES</button><div class="menu"><div class="grp">SHIPPING READY</div><a href="index.html#budrun">BudRun <small>17+</small></a><a href="index.html#droprun">Drop Run <small>ALL AGES</small></a><a href="index.html#poolriot">Pool Riot</a><div class="grp">IN PRODUCTION</div><a href="index.html#anchored">Anchored <small class="wip">WIP</small></a></div></div><a href="videos.html">VIDEOS</a><a href="index.html#studio">STUDIO</a><a href="index.html#contact">CONTACT</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 style="font-size:clamp(34px,6vw,60px);letter-spacing:.02em;line-height:1.05">COSMIC HELP DESK</h1>
+  <p class="lede">Marv works the cosmic help desk. Planets, moons and stars call in with complaints, and somebody has to pick up.</p>
+  <div class="bolt"></div>
+  <p style="margin-top:18px"><a href="videos.html" style="color:var(--mist)">&larr; All shows</a></p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>EPISODES</h2>
+
+  <div class="ep" id="ep1">
+    <div class="vid"><video controls preload="none" playsinline poster="chd_ep1.jpg"><source src="chd_ep1.mp4" type="video/mp4"></video></div>
+    <div>
+      <div class="num">EPISODE 1</div>
+      <h3>The Sun</h3>
+      <p>First caller: the Sun. It's burned out, and Marv is the one who has to take the call.</p>
+      <p class="len">4:54</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>THE SHOW</h2>
+  <p style="color:#c8cede">One cubicle, one headset, the whole universe on hold. Next caller: Saturn. Somebody reorganized the rings.</p>
+  <p style="color:var(--mist);margin-top:22px">Every frame is drawn and animated with code. More episodes coming.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Direct Current Games &middot; Charleston, SC</span>
+  <span><a href="videos.html">Videos</a><a href="budrun.html">BudRun (17+)</a><a href="privacy.html">Privacy</a><a href="mailto:chris@directcurrentgames.com">Contact</a></span>
+</div></footer>
+<script>
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+</script>
+</body>
+</html>

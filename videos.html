@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Videos | Direct Current Games</title>
+<meta name="description" content="Cartoon series from Direct Current Games, made entirely with code: Can't Be Bothered, Lost &amp; Found After Hours and Cosmic Help Desk.">
+<meta property="og:title" content="Videos | Direct Current Games">
+<meta property="og:description" content="Cartoon series made entirely with code.">
+<meta property="og:image" content="https://directcurrentgames.com/cbb_ep1.jpg">
+<meta property="og:url" content="https://directcurrentgames.com/videos.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://directcurrentgames.com/cbb_ep1.jpg">
+<link rel="icon" href="poolriot_icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.ep{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:center;margin-bottom:64px}
+.ep:last-child{margin-bottom:0}
+.vid{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.vid video{display:block;width:100%;aspect-ratio:16/9}
+.ep .num{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+.ep h3{font-size:30px;margin:4px 0 10px}
+.ep p{color:#c8cede;margin-bottom:12px}
+.ep .len{color:var(--mist);font-size:14px}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.cast .panel p{margin:0}
+@media (max-width:860px){.ep,.cast{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">DIRECT <span>CURRENT</span> GAMES</a>
+  <nav><div class="dd"><button type="button" aria-haspopup="true">GAMES</button><div class="menu"><div class="grp">SHIPPING READY</div><a href="index.html#budrun">BudRun <small>17+</small></a><a href="index.html#droprun">Drop Run <small>ALL AGES</small></a><a href="index.html#poolriot">Pool Riot</a><div class="grp">IN PRODUCTION</div><a href="index.html#anchored">Anchored <small class="wip">WIP</small></a></div></div><a href="videos.html">VIDEOS</a><a href="index.html#studio">STUDIO</a><a href="index.html#contact">CONTACT</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 style="font-size:clamp(34px,6vw,60px);letter-spacing:.02em;line-height:1.05">VIDEOS</h1>
+  <p class="lede">Short cartoon series, every frame drawn and animated with code. Pick a show.</p>
+  <div class="bolt"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>THE SHOWS</h2>
+  <div class="game">
+    <div class="art"><a href="cantbebothered.html"><img src="cbb_ep1.jpg" alt="Can't Be Bothered"></a></div>
+    <div>
+      <h3>Can't Be Bothered</h3>
+      <span class="tag gold">CARTOON SERIES</span><span class="tag">10 EPISODES</span>
+      <p>A short cartoon series made entirely with code. Baron Von Overkill tries everything to ruin Chris's day. Chris can't be bothered.</p>
+      <a class="btn" href="cantbebothered.html">Watch the episodes &rarr;</a>
+    </div>
+  </div>
+  <div class="game flip">
+    <div class="art"><a href="lostandfound.html"><img src="lf_card.jpg" alt="Lost &amp; Found After Hours"></a></div>
+    <div>
+      <h3>Lost &amp; Found After Hours</h3>
+      <span class="tag gold">CARTOON SERIES</span><span class="tag">2 EPISODES &middot; MORE COMING</span>
+      <p>A quiet, funny, sometimes emotional show set in a train station's lost and found after hours. One object each episode, and a night clerk who tracks down who it belongs to.</p>
+      <a class="btn" href="lostandfound.html">Watch the episodes &rarr;</a>
+    </div>
+  </div>
+  <div class="game">
+    <div class="art"><a href="cosmichelpdesk.html"><img src="chd_card.jpg" alt="Cosmic Help Desk"></a></div>
+    <div>
+      <h3>Cosmic Help Desk</h3>
+      <span class="tag gold">CARTOON SERIES</span><span class="tag">EPISODE 1 &middot; MORE COMING</span>
+      <p>Marv works the cosmic help desk. Planets, moons and stars call in with complaints, and somebody has to pick up.</p>
+      <a class="btn" href="cosmichelpdesk.html">Watch the episodes &rarr;</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Direct Current Games &middot; Charleston, SC</span>
+  <span><a href="videos.html">Videos</a><a href="budrun.html">BudRun (17+)</a><a href="privacy.html">Privacy</a><a href="mailto:chris@directcurrentgames.com">Contact</a></span>
+</div></footer>
+<script>
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+</script>
+</body>
+</html>
