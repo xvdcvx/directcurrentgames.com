@@ -18,6 +18,16 @@
 <link rel="icon" type="image/png" href="dc_icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<style>
+.intro{position:relative;width:min(820px,100%);aspect-ratio:16/9;margin:0 auto}
+.intro .screen{position:absolute;inset:0;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.intro img,.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro video{transition:opacity .4s}
+.intro.still video{opacity:0}
+.intro button{position:absolute;right:5%;bottom:2%;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(7,8,13,.72);color:var(--mist);font:600 12px/1.2 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer}
+@media (max-width:520px){.intro button{right:0;bottom:-4px;padding:6px 10px;font-size:11px}}
+.intro button:hover,.intro button:focus-visible{color:var(--text);border-color:var(--volt)}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,7 +36,13 @@
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <img class="card" src="dcg_card.jpg" alt="Direct Current Games">
+  <div class="intro" id="intro">
+    <div class="screen">
+      <img src="dcg_card.jpg" alt="Direct Current Games">
+      <video src="dc_intro.mp4" poster="dc_intro.jpg" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <button type="button" hidden>Play with sound</button>
+  </div>
   <p class="lede">An independent game studio from Charleston, South Carolina. Fast, bright, arcade-hearted games you can pick up in a minute and play for hours.</p>
   <div class="bolt"></div>
 </div></div>
@@ -168,5 +184,34 @@
   <span>&copy; 2026 Direct Current Games &middot; Charleston, SC</span>
   <span><a href="videos.html">Videos</a><a href="budrun.html">BudRun (17+)</a><a href="presskit.html">Press kit</a><a href="privacy.html">Privacy</a><a href="mailto:chris@directcurrentgames.com">Contact</a></span>
 </div></footer>
+<script>
+/* Homepage intro: plays once, muted (browsers block sound on page load), and its last frame is the banner.
+   The banner image sits underneath and shows if the clip cannot play. */
+(function () {
+  var box = document.getElementById('intro'), v = box.querySelector('video'), b = box.querySelector('button');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, begun = false;
+  function still() { box.classList.add('still'); }
+  function label() { b.textContent = !v.paused && !v.ended && !v.muted ? 'Mute' : 'Play with sound'; }
+  function begin() { var p = v.play(); if (p) p.catch(function () { if (!begun) still(); }); }
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    if (!v.paused && !v.ended && !v.muted) { v.muted = true; label(); return; }
+    box.classList.remove('still'); v.muted = false; v.currentTime = 0; begin();
+  });
+  v.addEventListener('playing', function () { begun = true; box.classList.remove('still'); });
+  ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach(function (e) { v.addEventListener(e, label); });
+  v.addEventListener('error', function () { still(); b.hidden = true; });
+  if (calm) { v.autoplay = false; v.pause(); still(); return; }
+  setTimeout(function () { if (!begun && v.autoplay) still(); }, 5000);
+  /* Off screen (scrolled away, or arrived at a link like #poolriot): wait, and carry on when it is seen. */
+  if ('IntersectionObserver' in window) {
+    var held = false;
+    new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) { if (held) { held = false; begin(); } }
+      else if (!v.ended && (!v.paused || v.autoplay)) { held = true; v.autoplay = false; v.pause(); if (v.muted) v.currentTime = 0; }
+    }, { threshold: 0.2 }).observe(box);
+  }
+})();
+</script>
 </body>
 </html>
