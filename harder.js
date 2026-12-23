@@ -15,13 +15,30 @@
     b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.textContent = 'DOWNLOAD: COMING SOON';
   });
   document.querySelectorAll('[data-harder-note]').forEach(function (n) { n.textContent = GAME ? SIZE : ''; });
-  if (WEB) document.querySelectorAll('[data-harder-web]').forEach(function (b) {
-    b.href = WEB; b.removeAttribute('aria-disabled'); b.textContent = 'PLAY FREE IN BROWSER';
-  });
-  // can this visitor reach the browser version yet? If not, say so instead of sending them to an error page
-  if (WEB && window.fetch) fetch(WEB.replace('index.html', 'wasm-tiers.json'), { mode: 'no-cors', cache: 'no-store' }).catch(function () {
-    document.querySelectorAll('[data-harder-web]').forEach(function (b) {
-      b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.textContent = 'IN BROWSER: TRY AGAIN SOON';
+  // The browser button only turns on once this visitor can really reach play., and checks again on the click itself,
+  // because a provider that is still catching up can find the address one moment and lose it the next.
+  var webs = document.querySelectorAll('[data-harder-web]');
+  function set(on, text) {
+    webs.forEach(function (b) {
+      if (on) { b.href = WEB; b.removeAttribute('aria-disabled'); } else { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); }
+      b.textContent = text;
     });
-  });
+  }
+  function check(ok) {
+    var t = setTimeout(function () { t = 0; set(false, 'IN BROWSER: TRY AGAIN SOON'); }, 12000);
+    fetch(WEB.replace('index.html', 'wasm-tiers.json'), { mode: 'no-cors', cache: 'no-store' }).then(
+      function () { if (t) { clearTimeout(t); ok(); } },
+      function () { if (t) { clearTimeout(t); set(false, 'IN BROWSER: TRY AGAIN SOON'); } });
+  }
+  if (WEB && window.fetch) {
+    set(false, 'IN BROWSER: CHECKING...');
+    check(function () { set(true, 'PLAY FREE IN BROWSER'); });
+    webs.forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        if (!b.href || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault(); check(function () { location.href = WEB; });
+      });
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) check(function () { set(true, 'PLAY FREE IN BROWSER'); }); });
+  }
 })();
