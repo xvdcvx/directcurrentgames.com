@@ -73,6 +73,8 @@ h2.sub{font-size:12px;color:var(--mist);margin:-8px 0 26px;letter-spacing:.2em}
 @media (max-width:520px){header.top .wrap{height:56px}.brand{font-size:11px;letter-spacing:.08em}nav a{margin-left:12px;font-size:12px}.dd{margin-left:0}.dd>button{font-size:12px}.dd .menu{right:auto;left:-90px}}
 /* Harder They Fall: play button */
 .dd .menu small.free{color:var(--lime);border-color:var(--lime)}
-.btn.play{padding:15px 30px;font-size:18px;letter-spacing:.06em;color:#0c1405;background:var(--lime);border-color:var(--lime);box-shadow:0 0 34px -8px var(--lime)}
+.btn.play{margin-right:10px;padding:15px 26px;font-size:17px;letter-spacing:.06em;color:#0c1405;background:var(--lime);border-color:var(--lime);box-shadow:0 0 34px -8px var(--lime)}
 .btn.play[aria-disabled="true"]{color:var(--lime);background:transparent;box-shadow:none;cursor:default;filter:none}
+.playnote strong{color:var(--text)}
+.hero .btn.play{margin:10px 5px 0}
 .game p.playnote,.playnote{color:var(--mist);font-size:14px;margin:12px 0 16px}
