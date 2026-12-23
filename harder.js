@@ -8,8 +8,11 @@
    To update the game: run UploadGame.bat in A:\HarderTheyFall (same addresses), then change SIZE here. */
 (function () {
   var WEB = 'https://play.directcurrentgames.com/harder-they-fall/play/index.html';
+  // Phones and tablets get their own build: phone-format pictures, lighter, touch controls. (An iPad calls itself a Mac, so ask about touch too.)
+  var HANDHELD = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (HANDHELD) WEB = 'https://play.directcurrentgames.com/harder-they-fall/phone/index.html';
   var GAME = 'https://pub-99978ed9168b4de0a8cdab9d60bed127.r2.dev/harder-they-fall/HarderTheyFall_Windows.zip';
-  var SIZE = '916 MB, updated December 23, 2026.';
+  var SIZE = '916 MB, updated December 23, 2026 at 3 PM Eastern.';
   document.querySelectorAll('[data-harder]').forEach(function (b) {
     if (GAME) { b.href = GAME; return; }
     b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.textContent = 'DOWNLOAD: COMING SOON';
