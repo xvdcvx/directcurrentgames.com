@@ -27,6 +27,9 @@
 .intro button{position:absolute;right:5%;bottom:2%;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(7,8,13,.72);color:var(--mist);font:600 12px/1.2 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer}
 @media (max-width:520px){.intro button{right:0;bottom:-4px;padding:6px 10px;font-size:11px}}
 .intro button:hover,.intro button:focus-visible{color:var(--text);border-color:var(--volt)}
+.music{position:fixed;right:18px;bottom:18px;z-index:9;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(7,8,13,.88);color:var(--text);font:700 13px/1.2 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.9)}
+.music.on{border-color:var(--volt);color:var(--volt2)}
+.music:hover,.music:focus-visible{border-color:var(--volt)}
 </style>
 </head>
 <body>
@@ -245,6 +248,7 @@
   }
 })();
 </script>
+<script src="music.js"></script>
 <script src="mail.js"></script>
 <script src="harder.js?v=6"></script>
 </body>
