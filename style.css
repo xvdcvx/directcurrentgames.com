@@ -81,7 +81,8 @@ h2.sub{font-size:12px;color:var(--mist);margin:-8px 0 26px;letter-spacing:.2em}
 /* the DC logo beside the name. It reads the same mirrored and upside down, so it turns over when you point at the name. Phones have no room for it there: see the end */
 @media (min-width:761px){.brand{display:flex;align-items:center;white-space:pre;flex-shrink:0}.brand:hover{text-decoration:none}.brand::after{content:"";flex:none;width:113px;height:32px;margin-left:16px;background:url(dc_flip.webp) center/contain no-repeat;transition:transform .9s cubic-bezier(.3,.1,.2,1)}}
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){.brand:hover::after,.brand:focus-visible::after{transform:rotate(180deg)}}
-/* phones: the DC logo sits on its own above the film on the home page, and turns around by itself since there is no mouse to point at it */
+/* phones: the DC logo sits on its own above the film on the home page, and moves by itself since there is no mouse to point at it */
 @media (max-width:760px){.hero #intro{margin-top:12px}#intro::before{content:"";position:absolute;left:50%;top:-54px;width:178px;height:50px;margin-left:-89px;background:url(dc_flip.webp) center/contain no-repeat}}
-@media (max-width:760px) and (prefers-reduced-motion:no-preference){#intro::before{animation:dcturn 7s cubic-bezier(.45,0,.2,1) infinite}}
-@keyframes dcturn{0%,55%{transform:perspective(600px) rotateY(0)}100%{transform:perspective(600px) rotateY(360deg)}}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){#intro::before{animation:dcturn 13s cubic-bezier(.45,0,.2,1) infinite}}
+/* three moves in turn, with a rest between: spin, flip, then both together. Turning in the order Y then X keeps it inside its own strip */
+@keyframes dcturn{0%,12%{transform:perspective(600px) rotateY(0) rotateX(0)}33%,42%{transform:perspective(600px) rotateY(360deg) rotateX(0)}63%,72%{transform:perspective(600px) rotateY(360deg) rotateX(360deg)}98%,100%{transform:perspective(600px) rotateY(720deg) rotateX(720deg)}}
