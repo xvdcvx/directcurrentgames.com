@@ -78,10 +78,10 @@ h2.sub{font-size:12px;color:var(--mist);margin:-8px 0 26px;letter-spacing:.2em}
 .playnote strong{color:var(--text)}
 .hero .btn.play{margin:10px 5px 0}
 .game p.playnote,.playnote{color:var(--mist);font-size:14px;margin:12px 0 16px}
-/* the DC logo beside the name. It reads the same mirrored and upside down, so it turns over when you point at the name. Phones have no room for it there: see the end */
-@media (min-width:761px){.brand{display:flex;align-items:center;white-space:pre;flex-shrink:0}.brand:hover{text-decoration:none}.brand::after{content:"";flex:none;width:113px;height:32px;margin-left:16px;background:url(dc_flip.webp) center/contain no-repeat;transition:transform .9s cubic-bezier(.3,.1,.2,1)}}
-@media (min-width:761px) and (prefers-reduced-motion:no-preference){.brand:hover::after,.brand:focus-visible::after{transform:rotate(180deg)}}
-/* phones: the DC logo sits on its own above the film on the home page, and moves by itself since there is no mouse to point at it */
+/* the DC logo beside the name on computers. It reads the same mirrored and upside down, so every move ends on DC|DC. The moves are dcturn, at the end. Phones have no room for it here */
+@media (min-width:761px){.brand{display:flex;align-items:center;white-space:pre;flex-shrink:0}.brand:hover{text-decoration:none}.brand::after{content:"";flex:none;width:113px;height:32px;margin-left:16px;background:url(dc_flip.webp) center/contain no-repeat}}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){.brand::after{animation:dcturn 13s cubic-bezier(.45,0,.2,1) infinite}}
+/* phones: the DC logo sits on its own above the film on the home page, with the same moves */
 @media (max-width:760px){.hero #intro{margin-top:12px}#intro::before{content:"";position:absolute;left:50%;top:-54px;width:178px;height:50px;margin-left:-89px;background:url(dc_flip.webp) center/contain no-repeat}}
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){#intro::before{animation:dcturn 13s cubic-bezier(.45,0,.2,1) infinite}}
 /* three moves in turn, with a rest between: spin, flip, then both together. Turning in the order Y then X keeps it inside its own strip */
