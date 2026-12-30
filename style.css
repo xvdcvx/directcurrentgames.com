@@ -86,3 +86,10 @@ h2.sub{font-size:12px;color:var(--mist);margin:-8px 0 26px;letter-spacing:.2em}
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){#intro::before{animation:dcturn 13s cubic-bezier(.45,0,.2,1) infinite}}
 /* three moves in turn, with a rest between: spin, flip, then both together. Turning in the order Y then X keeps it inside its own strip */
 @keyframes dcturn{0%,12%{transform:perspective(600px) rotateY(0) rotateX(0)}33%,42%{transform:perspective(600px) rotateY(360deg) rotateX(0)}63%,72%{transform:perspective(600px) rotateY(360deg) rotateX(360deg)}98%,100%{transform:perspective(600px) rotateY(720deg) rotateX(720deg)}}
+/* a YouTube video: our picture with a play button (yt.js) */
+.yt{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
+.yt img{display:block;width:100%;height:100%;object-fit:cover}
+.yt::before{content:"";position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:rgba(6,8,14,.72);border:2px solid #fff;z-index:1;transition:background .15s}
+.yt::after{content:"";position:absolute;inset:0;margin:auto;width:24px;height:28px;transform:translateX(4px);background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);z-index:2}
+.yt:hover::before,.yt:focus-visible::before{background:#2aa4ff}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
