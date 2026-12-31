@@ -13,9 +13,10 @@
     b.textContent = off ? '\u266A Play music' : on ? '\u266A Mute music' : '\u266A Play music';
     b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Mute music' : 'Play music: Gravity Bloom');
   }
-  function talking() { return [].some.call(document.querySelectorAll('video'), function (v) { return !v.paused && !v.ended && !v.muted; }); }
-  function start() {
-    if (off || talking() || document.hidden || !song.paused) return Promise.resolve();
+  /* a YouTube trailer that was opened counts too: we can't hear when it stops, so the song waits for its button */
+  function talking() { return !!document.querySelector('.vid iframe') || [].some.call(document.querySelectorAll('video'), function (v) { return !v.paused && !v.ended && !v.muted; }); }
+  function start(asked) {
+    if (off || (!asked && talking()) || document.hidden || !song.paused) return Promise.resolve();
     var p = song.play() || Promise.resolve();
     return p.then(function () {
       wait = false; clearInterval(fade); song.volume = 0;
@@ -30,16 +31,17 @@
   ['play', 'playing', 'pause'].forEach(function (e) { song.addEventListener(e, label); });
   song.addEventListener('error', function () { b.hidden = true; });
   b.addEventListener('click', function () {
-    if (!song.paused) { off = true; song.pause(); } else { off = false; start(); }
+    if (!song.paused) { off = true; song.pause(); } else { off = false; start(true); }
     try { set(localStorage, 'dcg-music', off ? 'off' : 'on'); } catch (e) {}
     label();
   });
   /* the first click, tap or key anywhere: now the browser allows sound */
-  function first(e) { if (wait && !b.contains(e.target)) setTimeout(start, 0); }
+  function first(e) { if (wait && !b.contains(e.target)) setTimeout(function () { start(); }, 0); }
   ['click', 'keydown', 'touchend'].forEach(function (e) { document.addEventListener(e, first, true); });
   /* a video with sound has the floor, and the song comes back after it */
   function videos() { if (talking()) { if (!song.paused) song.pause(); } else if (!off && !wait) start(); }
   ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach(function (e) { document.addEventListener(e, function (x) { if (x.target && x.target.tagName === 'VIDEO') videos(); }, true); });
+  document.addEventListener('ytplay', videos);
   document.addEventListener('visibilitychange', function () { if (document.hidden) song.pause(); else if (!off && !wait) start(); });
   label(); wait = !off; start();
 })();
