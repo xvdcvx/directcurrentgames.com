@@ -27,6 +27,8 @@
 .intro button{position:absolute;right:5%;bottom:2%;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(7,8,13,.72);color:var(--mist);font:600 12px/1.2 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer}
 @media (max-width:520px){.intro button{right:0;bottom:-4px;padding:6px 10px;font-size:11px}}
 .intro button:hover,.intro button:focus-visible{color:var(--text);border-color:var(--volt)}
+/* menu links stop below the header bar */
+.game[id]{scroll-margin-top:92px}
 .vid{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
 .cap{color:var(--mist);font-size:15px;margin:12px 2px 0}
 .music{position:fixed;right:18px;bottom:18px;z-index:9;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(7,8,13,.88);color:var(--text);font:700 13px/1.2 inherit;font-family:inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.9)}
@@ -37,7 +39,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#">DIRECT <span>CURRENT</span> GAMES</a>
-  <nav><div class="dd"><button type="button" aria-haspopup="true">GAMES</button><div class="menu"><div class="grp">SHIPPING READY</div><a href="#budrun">BudRun <small>17+</small></a><div class="grp">FREE GAME</div><a href="harder.html">Harder They Fall <small class="free">FREE</small></a><div class="grp">ALSO SHIPPING READY</div><a href="#droprun">Drop Run <small>ALL AGES</small></a><a href="#poolriot">Pool Riot</a><div class="grp">IN PRODUCTION</div><a href="#anchored">Anchored <small class="wip">WIP</small></a></div></div><a href="videos.html">VIDEOS</a><a href="#studio">STUDIO</a><a href="#contact">CONTACT</a></nav>
+  <nav><div class="dd"><button type="button" aria-haspopup="true">GAMES</button><div class="menu"><div class="grp">SHIPPING READY</div><a href="#budrun">BudRun <small>17+</small></a><a href="#droprun">Drop Run <small>ALL AGES</small></a><a href="#poolriot">Pool Riot</a><div class="grp">FREE GAME</div><a href="harder.html">Harder They Fall <small class="free">FREE</small></a><div class="grp">IN PRODUCTION</div><a href="#anchored">Anchored <small class="wip">WIP</small></a></div></div><a href="videos.html">VIDEOS</a><a href="#studio">STUDIO</a><a href="#contact">CONTACT</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -59,9 +61,6 @@
   <h2>GAMES</h2>
   <h2 class="sub">SHIPPING READY</h2>
 
-  <div class="vid"><a class="yt" data-yt="UsWaSNG28Z4" id="budruntrailer" href="https://www.youtube.com/watch?v=UsWaSNG28Z4" aria-label="Play the BudRun official trailer"><img src="budrun_trailer.jpg" alt="" width="1280" height="720"></a></div>
-  <p class="cap" style="margin-bottom:56px">BudRun official trailer, in 4K. Real gameplay and comics from the game. Some bright flashes.</p>
-
   <div class="game" id="budrun">
     <div class="art"><img src="budrun_city.jpg" alt="BudRun: run the city"></div>
     <div>
@@ -74,30 +73,8 @@
     </div>
   </div>
 
-  <h2 class="sub" style="margin-top:96px">FREE GAME</h2>
-
-  <div class="game" id="harder">
-    <div class="art"><a href="harder.html"><img src="harder_hadal.jpg" alt="Harder They Fall: Hadal, the Frozen Leviathan, rising out of the ice"></a></div>
-    <div>
-      <img class="logo" src="harder_logo.png" alt="Harder They Fall">
-      <span class="tag lime">FREE</span><span class="tag hot">BROWSER &middot; WINDOWS PC</span><span class="tag">BOSS FIGHTS</span>
-      <p>Strap into a flying suit and take down giant bosses. No fetch quests, no filler. It's you, your suit and something the size of a mountain.</p>
-      <ul>
-        <li>Three bosses: OROGEN the Mountain Titan, HADAL the Frozen Leviathan, and SERKET the Buried Queen, who hatches small monsters mid-fight</li>
-        <li>Boosts, hookshots, portals, a rifle, shotgun and SMG, missiles, an energy blade, and bigger guns to grab mid-fight</li>
-        <li>Two fighters to choose from, solo or online co-op (co-op is in the Windows version)</li>
-        <li>Three supers, four crystal powers and style ranks from D to S</li>
-      </ul>
-      <p style="margin:14px 0 0"><a class="btn play" data-harder-web href="https://play.directcurrentgames.com/harder-they-fall/play/index.html">PLAY FREE IN BROWSER</a> <a class="btn play" data-harder href="https://pub-99978ed9168b4de0a8cdab9d60bed127.r2.dev/harder-they-fall/HarderTheyFall_Windows.zip">DOWNLOAD FREE</a></p>
-      <p class="playnote"><strong>In your browser:</strong> free, nothing to install. Needs Chrome or Edge on a computer, and loads about 320 MB.<br><strong>Windows download:</strong> free, the same game with better graphics. <span data-harder-note>916 MB, updated December 23, 2026 at 3 PM Eastern.</span><br><strong>First time on Windows:</strong> Windows may show a blue warning, because the game is new and not signed yet. <a href="harder.html#install">Here's what to do</a>.</p>
-      <a class="btn" href="harder.html">See the game &amp; how it was made &rarr;</a>
-    </div>
-  </div>
-  <div class="shots" style="margin:-48px 0 96px">
-    <img src="harder_1.jpg" alt="Harder They Fall: Hadal towering over the ice"><img src="harder_orogen.jpg" alt="Harder They Fall: Orogen, the Mountain Titan"><img src="harder_3.jpg" alt="Harder They Fall: chasing Hadal"><img src="harder_hero.jpg" alt="Harder They Fall: the storm suit">
-  </div>
-
-  <h2 class="sub">ALSO SHIPPING READY</h2>
+  <div class="vid" style="margin-top:44px"><a class="yt" data-yt="UsWaSNG28Z4" id="budruntrailer" href="https://www.youtube.com/watch?v=UsWaSNG28Z4" aria-label="Play the BudRun official trailer"><img src="budrun_trailer.jpg" alt="" width="1280" height="720"></a></div>
+  <p class="cap" style="margin-bottom:84px">BudRun official trailer, in 4K. Real gameplay and comics from the game. Some bright flashes.</p>
 
   <div class="game flip dr" id="droprun">
     <div class="art"><img src="droprun_shop.jpg" alt="Drop Run: a neon sneaker boutique"></div>
@@ -134,6 +111,29 @@
   </div>
   <div class="shots" style="margin:-48px 0 80px">
     <img src="poolriot_1.jpg" alt="Pool Riot chase camera"><img src="poolriot_2.jpg" alt="Pool Riot classic 8-ball"><img src="poolriot_3.jpg" alt="Pool Riot party bowling"><img src="poolriot_4.jpg" alt="Pool Riot car select">
+  </div>
+
+  <h2 class="sub" style="margin-top:96px">FREE GAME</h2>
+
+  <div class="game" id="harder">
+    <div class="art"><a href="harder.html"><img src="harder_hadal.jpg" alt="Harder They Fall: Hadal, the Frozen Leviathan, rising out of the ice"></a></div>
+    <div>
+      <img class="logo" src="harder_logo.png" alt="Harder They Fall">
+      <span class="tag lime">FREE</span><span class="tag hot">BROWSER &middot; WINDOWS PC</span><span class="tag">BOSS FIGHTS</span>
+      <p>Strap into a flying suit and take down giant bosses. No fetch quests, no filler. It's you, your suit and something the size of a mountain.</p>
+      <ul>
+        <li>Three bosses: OROGEN the Mountain Titan, HADAL the Frozen Leviathan, and SERKET the Buried Queen, who hatches small monsters mid-fight</li>
+        <li>Boosts, hookshots, portals, a rifle, shotgun and SMG, missiles, an energy blade, and bigger guns to grab mid-fight</li>
+        <li>Two fighters to choose from, solo or online co-op (co-op is in the Windows version)</li>
+        <li>Three supers, four crystal powers and style ranks from D to S</li>
+      </ul>
+      <p style="margin:14px 0 0"><a class="btn play" data-harder-web href="https://play.directcurrentgames.com/harder-they-fall/play/index.html">PLAY FREE IN BROWSER</a> <a class="btn play" data-harder href="https://pub-99978ed9168b4de0a8cdab9d60bed127.r2.dev/harder-they-fall/HarderTheyFall_Windows.zip">DOWNLOAD FREE</a></p>
+      <p class="playnote"><strong>In your browser:</strong> free, nothing to install. Needs Chrome or Edge on a computer, and loads about 320 MB.<br><strong>Windows download:</strong> free, the same game with better graphics. <span data-harder-note>916 MB, updated December 23, 2026 at 3 PM Eastern.</span><br><strong>First time on Windows:</strong> Windows may show a blue warning, because the game is new and not signed yet. <a href="harder.html#install">Here's what to do</a>.</p>
+      <a class="btn" href="harder.html">See the game &amp; how it was made &rarr;</a>
+    </div>
+  </div>
+  <div class="shots" style="margin:-48px 0 96px">
+    <img src="harder_1.jpg" alt="Harder They Fall: Hadal towering over the ice"><img src="harder_orogen.jpg" alt="Harder They Fall: Orogen, the Mountain Titan"><img src="harder_3.jpg" alt="Harder They Fall: chasing Hadal"><img src="harder_hero.jpg" alt="Harder They Fall: the storm suit">
   </div>
 
   <h2 class="sub" style="margin-top:96px">IN PRODUCTION</h2>
