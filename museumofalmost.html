@@ -47,12 +47,22 @@
   <h2>EPISODES</h2>
 
   <div class="ep" id="ep1">
-    <div class="vid"><video controls preload="none" playsinline poster="moa_ep1.jpg"><source src="moa_ep1.mp4" type="video/mp4"></video></div>
+    <div class="vid"><a class="yt" data-yt="xfIvczbEMBI" href="https://www.youtube.com/watch?v=xfIvczbEMBI" aria-label="Play The Letter"><img src="moa_ep1.jpg" alt="" loading="lazy" width="1280" height="720"></a></div>
     <div>
       <div class="num">EPISODE 1</div>
       <h3>The Letter</h3>
       <p>An old man comes in out of the snow to see one exhibit: a letter that was almost sent.</p>
       <p class="len">4:37</p>
+    </div>
+  </div>
+
+  <div class="ep" id="ep2">
+    <div class="vid"><a class="yt" data-yt="sJkgigXWcJQ" href="https://www.youtube.com/watch?v=sJkgigXWcJQ" aria-label="Play The Sock That Went on Tour"><img src="moa_ep2.jpg" alt="" loading="lazy" width="1280" height="720"></a></div>
+    <div>
+      <div class="num">EPISODE 2</div>
+      <h3>The Sock That Went on Tour</h3>
+      <p>A man lost one sock at an airport. The museum knows where it went: on stage, as a touring sock puppet.</p>
+      <p class="len">5:02</p>
     </div>
   </div>
 </div></section>
@@ -67,8 +77,6 @@
   <span>&copy; 2026 Direct Current Games. All rights reserved.</span>
   <span><a href="videos.html">Videos</a><a href="budrun.html">BudRun (17+)</a><a href="privacy.html">Privacy</a><a href="mailto:chris@directcurrentgames.com">Contact</a></span>
 </div></footer>
-<script>
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
-</script>
+<script src="yt.js?v=2"></script>
 </body>
 </html>
